@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Toll Road Cost Calculator 2025 — Annual Toll Spend & E-ZPass Savings</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Free US toll road cost calculator 2025. Calculate your annual toll spend, compare E-ZPass vs cash toll savings, NYC congestion pricing, SunPass, TxTAG, I-Pass. Works for NY, NJ, PA, FL, TX, IL, CA and more." />
+  <meta name="keywords" content="us toll road cost calculator 2025, annual toll cost calculator usa, ezpass vs cash toll savings, toll road cost estimator, highway toll calculator united states, e-zpass savings calculator, sunpass calculator florida, txtag calculator texas, ipass calculator illinois, nyc congestion pricing calculator, commute toll cost per year, transponder vs cash toll comparison" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://DarnOsint.github.io/us-toll-road-cost-calculator" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="US Toll Road Cost Calculator 2025 — Annual Toll Spend & E-ZPass Savings" />
+  <meta property="og:description" content="Calculate exactly how much you spend on US toll roads per year and how much you save with E-ZPass, SunPass, TxTAG, or I-Pass. Free, no signup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/us-toll-road-cost-calculator" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="US Toll Road Cost Calculator 2025" />
+  <meta name="twitter:description" content="Free calculator: annual toll costs, E-ZPass savings, NYC congestion pricing, all 50 states." />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "US Toll Road Cost Calculator 2025",
+    "url": "https://DarnOsint.github.io/us-toll-road-cost-calculator",
+    "description": "Calculate annual US toll road costs, E-ZPass vs cash savings, NYC congestion pricing, and transponder break-even.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">🛣️</span>
+          <div>
+            <h1>US Toll Calculator <span class="badge">2025</span></h1>
+            <p class="tagline">Annual Toll Spend &amp; E-ZPass Savings</p>
+          </div>
+        </div>
+        <a class="donate-btn" href="#donate" title="Support this free tool">💖 Donate</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <h2>How Much Are You Spending on Tolls?</h2>
+      <p>Add your routes below, select your transponder program, and see your real annual toll cost — plus exactly how much you'd save going cashless.</p>
+    </section>
+
+    <!-- Quick-Add: State/Region Presets -->
+    <section class="card" id="presets-section">
+      <h2 class="section-title">
+        <span class="section-icon">📍</span> Quick Add — Common Toll Routes
+      </h2>
+      <p class="section-sub">Click any route to add it to your trip builder instantly.</p>
+
+      <div class="region-tabs" id="regionTabs">
+        <button class="tab-btn active" data-region="northeast">Northeast</button>
+        <button class="tab-btn" data-region="florida">Florida</button>
+        <button class="tab-btn" data-region="texas">Texas</button>
+        <button class="tab-btn" data-region="illinois">Illinois</button>
+        <button class="tab-btn" data-region="california">California</button>
+      </div>
+
+      <div class="preset-grid" id="presetGrid"></div>
+    </section>
+
+    <!-- NYC Congestion Pricing Banner -->
+    <section class="congestion-banner" id="congestionBanner">
+      <div class="congestion-inner">
+        <div class="congestion-icon">🏙️</div>
+        <div class="congestion-text">
+          <strong>NYC Congestion Pricing — Active Since June 2024</strong>
+          <p>Vehicles entering Manhattan <strong>below 60th Street</strong> are charged <strong>$9 per entry</strong> (passenger cars). Taxis, rideshares, trucks, and overnight hours have different rates. Exemptions apply for some residents and emergency vehicles.</p>
+          <button class="btn-secondary btn-sm" id="addCongestionBtn">+ Add NYC Congestion Pricing to My Trips</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trip Builder -->
+    <section class="card" id="trip-builder-section">
+      <h2 class="section-title">
+        <span class="section-icon">🗺️</span> My Trip Builder
+      </h2>
+
+      <!-- Global settings -->
+      <div class="global-settings">
+        <div class="settings-grid">
+
+          <div class="form-group">
+            <label for="vehicleClass">Vehicle Class</label>
+            <select id="vehicleClass">
+              <option value="1.0">Passenger Car (Class 1)</option>
+              <option value="1.15">SUV / Pickup (Class 2)</option>
+              <option value="0.85">Motorcycle</option>
+              <option value="2.5">Commercial / 3+ Axle</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transponderSelect">Transponder Program</label>
+            <select id="transponderSelect">
+              <option value="none">None — Paying Cash</option>
+              <option value="ezpass">E-ZPass (NY, NJ, PA, MA, MD, VA, DC, NH, VT, ME, OH, IN, IL, WV, NC)</option>
+              <option value="sunpass">SunPass (Florida)</option>
+              <option value="txtag">TxTAG (Texas)</option>
+              <option value="ipass">I-Pass (Illinois)</option>
+              <option value="fastrak">FasTrak (California)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transponderFee">Transponder Monthly Fee ($)</label>
+            <input type="number" id="transponderFee" value="0" min="0" step="0.50" />
+            <span class="input-hint">Most programs: $0–$3/month. E-ZPass NY: $1/month. SunPass: free after $10 tag purchase.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="selfEmployed">
+              <input type="checkbox" id="selfEmployed" />
+              Self-Employed / Business Use
+            </label>
+            <span class="input-hint">Toll expenses are 100% deductible if for business travel (IRS Schedule C).</span>
+          </div>
+
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Trip list -->
+      <div id="tripList" class="trip-list"></div>
+
+      <!-- Add trip form -->
+      <div class="add-trip-form" id="addTripForm">
+        <h3>+ Add a Toll Route</h3>
+        <div class="add-trip-grid">
+          <div class="form-group">
+            <label for="newTripName">Route Name</label>
+            <input type="text" id="newTripName" placeholder="e.g. NJ Turnpike — Exit 6 to 14" />
+          </div>
+          <div class="form-group">
+            <label for="newTripToll">One-Way Cash Toll ($)</label>
+            <input type="number" id="newTripToll" min="0" step="0.25" placeholder="e.g. 4.50" />
+          </div>
+          <div class="form-group">
+            <label for="newTripDiscount">Transponder Discount (%)</label>
+            <input type="number" id="newTripDiscount" min="0" max="75" step="1" value="25" />
+            <span class="input-hint">Typical: E-ZPass 15–30%, SunPass 25%, TxTAG 50%, I-Pass 50%</span>
+          </div>
+          <div class="form-group">
+            <label for="newTripFreq">Frequency</label>
+            <select id="newTripFreq">
+              <option value="daily">Daily (7 days/week)</option>
+              <option value="weekdays" selected>Weekdays (5 days/week)</option>
+              <option value="3x">3× per week</option>
+              <option value="2x">2× per week</option>
+              <option value="weekly">Weekly (1×/week)</option>
+              <option value="biweekly">Bi-weekly (every 2 weeks)</option>
+              <option value="monthly">Monthly (1×/month)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newTripRoundTrip">
+              <input type="checkbox" id="newTripRoundTrip" checked />
+              Round Trip (counts each way)
+            </label>
+          </div>
+        </div>
+        <button class="btn-primary" id="addTripBtn">Add Route</button>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="card results-card" id="resultsSection">
+      <h2 class="section-title">
+        <span class="section-icon">💰</span> Your Toll Cost Summary
+      </h2>
+
+      <div class="results-empty" id="resultsEmpty">
+        <p>Add at least one trip above to see your cost summary.</p>
+      </div>
+
+      <div id="resultsContent" style="display:none;">
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span class="summary-label">Daily (Cash)</span>
+            <span class="summary-value" id="sumDailyCash">$0.00</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Weekly (Cash)</span>
+            <span class="summary-value" id="sumWeeklyCash">$0.00</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Monthly (Cash)</span>
+            <span class="summary-value" id="sumMonthlyCash">$0.00</span>
+          </div>
+          <div class="summary-box highlight-cash">
+            <span class="summary-label">Annual (Cash)</span>
+            <span class="summary-value" id="sumAnnualCash">$0.00</span>
+          </div>
+        </div>
+
+        <div class="divider-label">With Transponder</div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span class="summary-label">Daily (Transponder)</span>
+            <span class="summary-value green" id="sumDailyTrans">$0.00</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Weekly (Transponder)</span>
+            <span class="summary-value green" id="sumWeeklyTrans">$0.00</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Monthly (Transponder)</span>
+            <span class="summary-value green" id="sumMonthlyTrans">$0.00</span>
+          </div>
+          <div class="summary-box highlight-trans">
+            <span class="summary-label">Annual (Transponder)</span>
+            <span class="summary-value green" id="sumAnnualTrans">$0.00</span>
+          </div>
+        </div>
+
+        <div class="savings-banner" id="savingsBanner">
+          <div class="savings-inner">
+            <div>
+              <div class="savings-title">Annual Savings with Transponder</div>
+              <div class="savings-sub" id="savingsSub"></div>
+            </div>
+            <div class="savings-amount" id="savingsAmount">$0.00</div>
+          </div>
+          <div class="breakeven-line" id="breakevenLine"></div>
+        </div>
+
+        <div class="deduction-box" id="deductionBox" style="display:none;">
+          <span class="deduction-icon">📋</span>
+          <div>
+            <strong>Estimated Business Tax Deduction</strong>
+            <p id="deductionText"></p>
+          </div>
+        </div>
+
+        <div class="results-table-wrap">
+          <h3>Trip-by-Trip Breakdown</h3>
+          <table class="results-table" id="resultsTable">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Frequency</th>
+                <th>Annual (Cash)</th>
+                <th>Annual (Transponder)</th>
+                <th>Annual Savings</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transponder Comparison Guide -->
+    <section class="card" id="transponder-guide">
+      <h2 class="section-title">
+        <span class="section-icon">🔖</span> US Transponder Programs — Quick Guide
+      </h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>E-ZPass</h3>
+          <p class="guide-states">NY · NJ · PA · MA · MD · VA · DC · NH · VT · ME · OH · IN · IL · WV · NC · DE · RI · MN</p>
+          <ul>
+            <li>Widest US coverage — one tag, 19 states</li>
+            <li>Savings: 15–30% off cash rates</li>
+            <li>NY tag: ~$1/month fee; most other states free</li>
+            <li>NYC Congestion Pricing: use E-ZPass for automatic billing</li>
+          </ul>
+          <a class="guide-link" href="https://www.e-zpassiag.com" target="_blank" rel="noopener">Get E-ZPass →</a>
+        </div>
+        <div class="guide-card">
+          <h3>SunPass</h3>
+          <p class="guide-states">Florida statewide</p>
+          <ul>
+            <li>Works on FL Turnpike, I-95 Express, I-75, all OOCEA roads</li>
+            <li>Savings: ~25% off cash rates</li>
+            <li>Tag: one-time ~$4.99; no monthly fee</li>
+            <li>Also accepted in NC, TX, GA, KS, OK, CO</li>
+          </ul>
+          <a class="guide-link" href="https://www.sunpass.com" target="_blank" rel="noopener">Get SunPass →</a>
+        </div>
+        <div class="guide-card">
+          <h3>TxTAG</h3>
+          <p class="guide-states">Texas statewide</p>
+          <ul>
+            <li>Works on all TxDOT toll roads, NTTA, HCTRA, CTRMA</li>
+            <li>Savings: up to 50% off cash rates</li>
+            <li>Free sticker tag; no monthly fee</li>
+            <li>Also accepted on SunPass, E-ZPass, and KC Scout roads</li>
+          </ul>
+          <a class="guide-link" href="https://www.txtag.org" target="_blank" rel="noopener">Get TxTAG →</a>
+        </div>
+        <div class="guide-card">
+          <h3>I-Pass</h3>
+          <p class="guide-states">Illinois · Indiana</p>
+          <ul>
+            <li>Works on all Illinois Tollway roads</li>
+            <li>Savings: ~50% off cash rates</li>
+            <li>Interoperable with E-ZPass network</li>
+            <li>Tag: ~$4; no monthly fee with auto-replenish</li>
+          </ul>
+          <a class="guide-link" href="https://www.illinoistollway.com" target="_blank" rel="noopener">Get I-Pass →</a>
+        </div>
+        <div class="guide-card">
+          <h3>FasTrak</h3>
+          <p class="guide-states">California statewide</p>
+          <ul>
+            <li>Bay Area bridges, LA Express Lanes, SR-91, I-15, I-10, I-110</li>
+            <li>Required for express/carpool lanes in CA</li>
+            <li>Savings: varies by corridor; required on many lanes</li>
+            <li>Tag: ~$25 deposit refundable</li>
+          </ul>
+          <a class="guide-link" href="https://www.bayareafastrak.org" target="_blank" rel="noopener">Get FasTrak →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donate Section -->
+    <section class="card donate-section" id="donate">
+      <h2 class="section-title">
+        <span class="section-icon">💖</span> Support This Free Tool
+      </h2>
+      <p>This calculator is completely free, has no ads, and requires no signup. If it saved you time or money, please consider a small donation to keep it running.</p>
+      <div class="donate-grid">
+        <div class="donate-box">
+          <div class="donate-coin">₿</div>
+          <div>
+            <strong>Bitcoin (BTC)</strong>
+            <code class="donate-addr" id="btcAddr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+            <button class="copy-btn" data-target="btcAddr">Copy</button>
+          </div>
+        </div>
+        <div class="donate-box">
+          <div class="donate-coin sol-coin">◎</div>
+          <div>
+            <strong>Solana (SOL)</strong>
+            <code class="donate-addr" id="solAddr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+            <button class="copy-btn" data-target="solAddr">Copy</button>
+          </div>
+        </div>
+      </div>
+      <p class="donate-thanks">Thank you! Your support keeps this project free for everyone. 🙏</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>US Toll Road Cost Calculator 2025 &mdash; <a href="https://github.com/DarnOsint/us-toll-road-cost-calculator" target="_blank" rel="noopener">GitHub</a> &mdash; MIT License &mdash; By <strong>DarnOsint</strong></p>
+      <p class="footer-disclaimer">Toll rates are approximate and subject to change. Verify current rates with each toll authority before making financial decisions.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
